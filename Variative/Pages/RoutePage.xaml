@@ -1,0 +1,47 @@
+﻿<Page x:Class="Variative.Pages.RoutePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Variative.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="RoutePage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Маршрут города Казани" FontSize="20" VerticalAlignment="Center" Margin="10"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <ComboBox  Width="100" Height="20" x:Name="CBSearch" SelectionChanged="CBSearch_SelectionChanged" ItemsSource="{Binding TransportId}" DisplayMemberPath="Name"/>
+            <TextBox Width="250" Margin="10" Height="20" x:Name="TBSearch" TextChanged="TBSearch_TextChanged"/>
+        </StackPanel>
+
+        <ListView Grid.Row="1" x:Name="LVRoute" SelectionChanged="LVRoute_SelectionChanged" HorizontalContentAlignment="Stretch">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="LightGray">
+                        <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="10">
+                            <TextBlock Text="{Binding Name}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Остановки:" Margin="0 0 10 0"/>
+                            <TextBlock Text="{Binding RouteDescription}"/>
+                        </StackPanel>
+                                <TextBlock Text="{Binding Transport.Name}"/>
+                            </StackPanel>
+                        <Image Source="{Binding RouteMap}" Grid.Column="1" Width="200" Margin="10"/>
+                    </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
